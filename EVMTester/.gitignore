@@ -1,0 +1,6 @@
+.stack-work/
+*~
+storage_mismatches.txt
+gas_mismatches.txt
+balance_mismatches.txt
+nonce_mismatches.txt
