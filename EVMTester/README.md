@@ -68,7 +68,7 @@ stack build
 ### 2. Run the project
 
 ```bash
-stack run <PATH_TO_TESTS> <Schedule 1 Schedule2 ...>
+stack run <PATH_TO_TESTS> <Schedule1 Schedule2 ...>
 ```
 
 * Replace `<PATH_TO_TESTS>` with the path to the folder containing your test cases.
