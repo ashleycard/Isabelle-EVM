@@ -1,6 +1,6 @@
 # Isabelle/EVM: A novel Formalization of the EVM in Isabelle/HOL
 
-This is supplementary material for the paper **Isabelle/EVM: A novel Formalization of the EVM in Isabelle/HOL**.
+This is supplementary material for the paper **Isabelle/EVM: A novel Formalization of the EVM in Isabelle/HOL**, published at **FMBC 2026** ([DOI](https://doi.org/10.4230/OASIcs.FMBC.2026.3)).
 It contains the formalization of the EVM discussed in the paper along with the testing tool, for validation against the EVM test suite.
 
 ## Content
