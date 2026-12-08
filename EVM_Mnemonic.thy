@@ -1,19 +1,19 @@
 theory EVM_Mnemonic
   imports Main "HOL-Library.Word" Word_Lib.Rsplit  "HOL-Library.Code_Target_Numeral"
-"HOL-Library.IArray"
+"HOL-Library.IArray" Utils
 
 begin
 \<comment>\<open>a custom type is created for push1-32\<close>
 typedef push_size = "{n::nat. 1 \<le> n \<and> n \<le> 32}"
   morphisms nat_of_push_size Push_size
-  by auto 
+  by auto
 
 setup_lifting type_definition_push_size
 
 code_datatype Push_size
 
-lemma [code abstype]: 
-"Push_size (nat_of_push_size f) = f" 
+lemma [code abstype]:
+"Push_size (nat_of_push_size f) = f"
   by (rule nat_of_push_size_inverse)
 
 instantiation push_size :: equal
@@ -39,7 +39,7 @@ datatype arith_op =
 
 (* there is no fitting datatype for keccak, so i leave it here in order of its hex code*)
 datatype comparison_op =
-  Lt | Gt | Slt | Sgt | Eq | Iszero  | Keccak256 
+  Lt | Gt | Slt | Sgt | Eq | Iszero  | Keccak256
 
 datatype bitwise_op =
   And | Or | Xor | Not | Byte | Shl | Shr | Sar
@@ -55,13 +55,13 @@ datatype block_op =
   Chainid | Selfbalance | Basefee | Blobhash | Blobbasefee
 
 datatype stack_op =
-  Pop | 
+  Pop |
   Mload | Mstore | Mstore8 | Msize | Mcopy |
   Sload | Sstore |
   Pc | Gas | Tload | Tstore
 
 (* create a general push for push1-32 using nat32 typedef*)
-datatype push_op = Push0 | Push push_size "256 word" 
+datatype push_op = Push0 | Push push_size "256 word"
 
 datatype dup_op =
   Dup1 | Dup2 | Dup3 | Dup4 | Dup5 | Dup6 | Dup7 | Dup8 |
@@ -170,7 +170,7 @@ syntax
   "_gas"     :: "mnemonic" ("GAS")
   "_tload"   :: "mnemonic" ("TLOAD")
   "_tstore"  :: "mnemonic" ("TSTORE")
-  
+
   "_push0" :: "mnemonic" ("PUSH0")
   "_push"  :: "push_size \<Rightarrow> 256 word \<Rightarrow> mnemonic" ("PUSH _ _")
 
@@ -213,7 +213,7 @@ syntax
   "_log2" :: "mnemonic" ("LOG2")
   "_log3" :: "mnemonic" ("LOG3")
   "_log4" :: "mnemonic" ("LOG4")
-  
+
   "_create"       :: "mnemonic" ("CREATE")
   "_create2"      :: "mnemonic" ("CREATE2")
   "_call"         :: "mnemonic" ("CALL")
@@ -224,7 +224,7 @@ syntax
   "_revert"       :: "mnemonic" ("REVERT")
   "_invalid"      :: "mnemonic" ("INVALID")
   "_selfdestruct" :: "mnemonic" ("SELFDESTRUCT")
-  
+
   "_jump"     :: "mnemonic" ("JUMP")
   "_jumpi"    :: "mnemonic" ("JUMPI")
   "_jumpdest" :: "mnemonic" ("JUMPDEST")
@@ -346,7 +346,7 @@ translations
   "LOG2" == "CONST LogOp (CONST Log2)"
   "LOG3" == "CONST LogOp (CONST Log3)"
   "LOG4" == "CONST LogOp (CONST Log4)"
-  
+
   "CREATE"       == "CONST SystemOp (CONST Create)"
   "CREATE2"      == "CONST SystemOp (CONST Create2)"
   "CALL"         == "CONST SystemOp (CONST Call)"
@@ -357,7 +357,7 @@ translations
   "REVERT"       == "CONST SystemOp (CONST Revert)"
   "INVALID"      == "CONST SystemOp (CONST Invalid)"
   "SELFDESTRUCT" == "CONST SystemOp (CONST Selfdestruct)"
-  
+
   "JUMP"     == "CONST ControlFlow (CONST Jump)"
   "JUMPI"    == "CONST ControlFlow (CONST Jumpi)"
   "JUMPDEST" == "CONST ControlFlow (CONST Jumpdest)"
@@ -397,10 +397,6 @@ abbreviation PUSH30 :: "256 word \<Rightarrow> mnemonic" where "PUSH30 v \<equiv
 abbreviation PUSH31 :: "256 word \<Rightarrow> mnemonic" where "PUSH31 v \<equiv> PUSH (mk_push_size 31) v"
 abbreviation PUSH32 :: "256 word \<Rightarrow> mnemonic" where "PUSH32 v \<equiv> PUSH (mk_push_size 32) v"
 
-
-(* codecopy opcode requires this
-and execution requires a mapping including the fun
- *)
 record opcode_entry =
   hex :: "8 word"
   op  :: mnemonic
@@ -529,9 +525,6 @@ definition opcode_mapping :: "opcode_entry list" where
 fun mnemonic_to_opcode_entry :: "mnemonic \<Rightarrow> opcode_entry option" where
   "mnemonic_to_opcode_entry m = List.find (\<lambda>entry. op entry = m) opcode_mapping"
 
-(* for codecopy_op and extcodehash_op *)
-fun word_rsplit_n :: "nat \<Rightarrow> 256 word \<Rightarrow> 8 word list" where
-  "word_rsplit_n n w = take n (word_rsplit w @ replicate n 0)"
 fun mnemonics_to_hex :: "mnemonic list \<Rightarrow> 8 word list" where
   "mnemonics_to_hex [] = []"
 | "mnemonics_to_hex ((PUSH sz val) # ms) = (

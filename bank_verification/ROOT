@@ -1,0 +1,31 @@
+session "Bank_Base" = "EVM" +
+  options [document = false]
+  directories
+    proofs
+  theories
+    EVM_Effects
+    Execution_Relations
+    "proofs/EVM_Invalid_Preserves_Accounts"
+    "proofs/EVM_Reverts_Preserves_Accounts"
+    "proofs/EVM_Reverts_Return_Data_Bounded"
+
+session "Bank" in "bank" = "Bank_Base" +
+  options [document = false]
+  theories
+    Bank_Helpers
+    Bank
+    Bank_Fallback_Revert
+    Bank_Short_Calldata_Revert
+    Bank_Withdraw_Nonpayable_Revert
+    Bank_Withdraw_Transfer
+    Bank_Withdraw_Static_Invalid
+    Bank_Withdraw_Success
+    Bank_Withdraw_Call_Fails
+    Bank_Withdraw_Call_Invalid
+    Bank_Deposit_Overflow_Revert
+    Bank_Deposit_Success
+    Bank_Withdraw_Any
+    Bank_Full
+    Bank_Spec
+    Bank_Reentrancy_Example
+    Bank_Deploy_Success

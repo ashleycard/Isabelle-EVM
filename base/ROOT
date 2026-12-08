@@ -1,0 +1,13 @@
+session "EVM-base" = "HOL" +
+  options [document = false]
+  sessions
+    "Word_Lib"
+    "Datatype_Order_Generator"
+    "HOL-Number_Theory"
+  theories
+    "HOL-Library.Code_Target_Numeral"
+    "HOL-Library.Word"
+    "Word_Lib.Rsplit"
+    "HOL-Number_Theory.Mod_Exp"
+    "Word_Lib.More_Word_Operations"
+
